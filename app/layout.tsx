@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import ScrollReveal from "./ScrollReveal";
 import "./globals.css";
 import "./hero.css";
@@ -30,7 +31,16 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body>{children}<ScrollReveal /></body>
+      <body>
+        {children}
+        <ScrollReveal />
+        <Script
+          async
+          src="https://cdn.telemetrydeck.com/websdk/telemetrydeck.min.js"
+          data-app-id="1E14E3D0-A994-4A42-84BB-AA2084B03D48"
+          strategy="afterInteractive"
+        />
+      </body>
     </html>
   );
 }
