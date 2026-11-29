@@ -4,6 +4,8 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { projects } from "../../project-data";
 import DockUICaseStudy from "./DockUICaseStudy";
+import MetadataTranslatorCaseStudy from "./MetadataTranslatorCaseStudy";
+import SoberTrackerCaseStudy from "./SoberTrackerCaseStudy";
 import "./case-study.css";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -33,7 +35,7 @@ export default async function CaseStudy({ params }: Props) {
         <Link href="/#work">← All projects</Link>
       </nav>
       <article>
-        <header className={`case-header${project.slug === "dockui" ? " case-header-centered" : ""}`}>
+        <header className={`case-header${project.slug === "dockui" || project.slug === "sober-tracker" || project.slug === "metadata-translator" ? " case-header-centered" : ""}`}>
           <div className="case-app-icon" aria-hidden="true">{project.image ? <Image src={project.image} alt="" width={80} height={80} priority /> : project.icon}</div>
           {project.slug !== "dockui" && <p className="case-eyebrow">Product design &amp; development · {project.dates}</p>}
           <h1>{project.title}</h1>
@@ -41,7 +43,7 @@ export default async function CaseStudy({ params }: Props) {
           {project.slug !== "dockui" && <ul className="case-tags" aria-label="Technologies">{project.technologies.map((tech) => <li key={tech}>{tech}</li>)}</ul>}
         </header>
         <div className="case-body">
-          {project.slug === "dockui" ? <DockUICaseStudy /> : <>
+          {project.slug === "dockui" ? <DockUICaseStudy /> : project.slug === "sober-tracker" ? <SoberTrackerCaseStudy /> : project.slug === "metadata-translator" ? <MetadataTranslatorCaseStudy /> : <>
           <section><p className="case-eyebrow">Overview</p><h2>The product</h2><p>{project.overview}</p></section>
           <section><p className="case-eyebrow">The problem</p><h2>A more focused workflow</h2><p>{project.challenge}</p></section>
           <section><p className="case-eyebrow">My contribution</p><h2>Design &amp; engineering</h2>{project.sections.map((section) => <div className="case-detail" key={section.title}><h3>{section.title}</h3><p>{section.text}</p></div>)}</section>

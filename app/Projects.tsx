@@ -16,6 +16,11 @@ const screenshots: Record<string, { src: string; alt: string }[]> = {
     { src: "/images/metadata-translator/publishing.png", alt: "Successfully saved metadata across 50 localizations" },
     { src: "/images/metadata-translator/apps.png", alt: "Metadata Translator’s connected apps list" },
   ],
+  "sober-tracker": [
+    { src: "/images/sober-tracker/journey.png", alt: "Sober Tracker journey view with personal milestones and progress" },
+    { src: "/images/sober-tracker/today.png", alt: "Sober Tracker today view with a live sobriety counter and check-in" },
+    { src: "/images/sober-tracker/journal.png", alt: "Sober Tracker journal view with reflection prompts and a seven-day streak" },
+  ],
 };
 
 export default function Projects({ projects }: { projects: Project[] }) {

@@ -91,6 +91,7 @@
 .project-track .project-logo { letter-spacing: -.06em; }
 .project-logo img { display: block; border-radius: 26px; }
 .project-track .project-art.project-art-desktop { background: #f5f5f7; }
+.project-track .project.sober .project-logo img { border-radius: 0; }
 .desktop-project-screenshot {
   object-fit: contain;
   padding: clamp(12px, 2.5vw, 32px);

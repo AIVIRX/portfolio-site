@@ -17,6 +17,7 @@
 .case-app-icon img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: inherit; }
 .case-header-centered { text-align: center; }
 .case-header-centered .case-app-icon { margin-inline: auto; }
+.case-header-centered .case-tags { justify-content: center; }
 .case-header.case-header-centered h1 { font-size: clamp(30px, 4vw, 48px); margin-bottom: 14px; }
 .case-header-centered .case-caption { font-size: clamp(16px, 2vw, 20px); }
 .case-eyebrow { text-transform: uppercase; font-size: 12px; letter-spacing: .05em; color: #86868b; line-height: 1.5; margin: 0 0 16px; }

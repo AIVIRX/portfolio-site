@@ -5,8 +5,10 @@ const groups = [
     title: "Development",
     items: [
       { name: "Swift", icon: "swift", description: "The language behind my Apple apps." },
-      { name: "SwiftUI", icon: "swiftui", description: "Native interfaces for Apple platforms." },
-      { name: "Xcode", icon: "xcode", description: "Building, testing, and shipping Apple apps." },
+      { name: "TypeScript", icon: "Typescript_logo_2020.svg.webp", description: "Typed JavaScript for reliable web apps." },
+      { name: "JavaScript", icon: "JavaScript-logo.png", description: "Dynamic, interactive web experiences." },
+      { name: "React", icon: "React-icon.svg.webp", description: "Component-based interfaces for the web." },
+      { name: "Next.js", icon: "nextjs-icon.svg", description: "Full-stack React applications." },
     ],
   },
   {
