@@ -1,5 +1,23 @@
 export const projects = [
   {
+    slug: "kakkoi",
+    listing: null,
+    image: "/icons/kakkoi.png",
+    title: "Kakkoi",
+    caption: "Budgeting and savings goals for iPhone.",
+    dates: "Coming soon", tone: "kakkoi", icon: "K",
+    technologies: ["SwiftUI", "Swift Charts", "Plaid"],
+    overview: "I’m building Kakkoi to help people answer everyday money questions. Where did my paycheck go? Which bills are coming up? How much should I put aside for a goal?",
+    challenge: "A credit card purchase and the payment that follows can look like two expenses. Kakkoi separates purchases from money moving between accounts so the same spending doesn’t show up twice.",
+    steps: ["Review spending", "Plan for bills", "Save toward a goal"],
+    sections: [
+      { title: "See where money goes", text: "Side-by-side bars compare income and spending. A merchant breakdown shows where purchases add up, and you can correct a category when a bank gets it wrong." },
+      { title: "Look ahead", text: "A calendar puts recurring charges on the days they’re expected. You can add a subscription yourself if it’s missing." },
+      { title: "Make a plan", text: "Set a savings target, include what you’ve already saved, and work out a regular contribution with Coach. Short lessons cover everyday financial decisions." },
+    ],
+    result: "Kakkoi is in development for iPhone.",
+  },
+  {
     slug: "dockui",
     listing: null,
     image: "/icons/dockui.png",

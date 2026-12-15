@@ -143,13 +143,46 @@
 }
 
 @media (max-width: 720px) {
-  .project-carousel { padding-block: 56px; }
-  .project-track { gap: 16px; }
-  .project-track .project { flex-basis: calc(100vw - 64px); }
+  .project-carousel { --gutter: 20px; padding-block: 56px; }
+  .project-track { gap: 12px; }
+  .project-track .project { flex-basis: calc(100vw - 32px - clamp(44px, 14vw, 80px)); }
   .project-track .project-art { height: auto; border-radius: 22px; }
   .project-track .project-info { flex-wrap: wrap; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .primary, .hello-pill { transition: none; }
+}
+
+.project-track .kakkoi .project-art {
+  background: radial-gradient(circle at 50% 50%, #f6ffdf, #daf5b9 70%, #c7edb3);
+  container-type: inline-size;
+}
+.kakkoi .project-logo img {
+  width: clamp(72px, 20cqw, 120px);
+  height: auto;
+  border-radius: 23%;
+  box-shadow: 0 12px 28px #274f1726;
+}
+.kakkoi .shape {
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+  width: 49%;
+  height: auto;
+  aspect-ratio: 1;
+  border: 1px solid #ffffffc9;
+  box-shadow: 0 0 0 6cqw #ffffff29;
+}
+.kakkoi .shape.two { width: 80%; }
+.kakkoi .coming-soon {
+  position: absolute;
+  top: clamp(12px, 4cqw, 26px);
+  left: clamp(12px, 4cqw, 26px);
+  background: #ffffffdb;
+  color: #214821;
+  padding: 7px 13px;
+  border-radius: 99px;
+  font-size: clamp(12px, 2cqw, 15px);
+  font-weight: 600;
+  z-index: 1;
 }

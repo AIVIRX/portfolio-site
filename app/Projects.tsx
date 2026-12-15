@@ -31,7 +31,7 @@ export default function Projects({ projects }: { projects: Project[] }) {
     if (!element) return;
     const cards = Array.from(element.children) as HTMLElement[];
     const padding = parseFloat(getComputedStyle(element).paddingLeft);
-    const offsets = cards.map((card) => card.offsetLeft - element.offsetLeft - padding);
+    const offsets = cards.map((card) => card.offsetLeft - padding);
     const target = direction > 0
       ? offsets.find((offset) => offset > element.scrollLeft + 2)
       : offsets.reverse().find((offset) => offset < element.scrollLeft - 2);
@@ -65,7 +65,7 @@ export default function Projects({ projects }: { projects: Project[] }) {
               {project.slug === "string-catalog-translate" ? <Image src="/images/string-catalog/editor.png" alt="String Catalog - Translate showing source strings, translations, and language status in its macOS editor" fill sizes="(max-width: 720px) 90vw, (max-width: 1312px) 64vw, 840px" className="desktop-project-screenshot" /> : screenshots[project.slug] ? <div className="dockui-previews">
                 {screenshots[project.slug].map((screenshot) => <div className="phone-frame" key={screenshot.src}><Image src={screenshot.src} alt={screenshot.alt} width={943} height={2048} sizes="(max-width: 720px) 26vw, 240px" /></div>)}
               </div> : <>
-              <span className="project-index">0{index + 1}</span>
+              {project.slug === "kakkoi" ? <span className="coming-soon">Coming soon</span> : <span className="project-index">0{index + 1}</span>}
               <div className="project-logo">{project.image ? <Image src={project.image} alt={`${project.title} app icon`} width={112} height={112} /> : project.icon}</div>
               <div className="shape one" /><div className="shape two" />
               </>}

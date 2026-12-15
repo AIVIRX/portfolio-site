@@ -8,7 +8,7 @@ const targets = [
   ".simple-hero .credential",
   ".hero-socials",
   ".section-top",
-  ".project-track .project",
+  ".project-track",
   ".carousel-controls",
   ".tech-stack-heading",
   ".tech-group h3",
