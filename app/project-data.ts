@@ -1,3 +1,9 @@
+export const kakkoiScreens = [
+  { src: "/images/kakkoi/overview.webp", alt: "Kakkoi overview showing monthly spending and net worth allocation" },
+  { src: "/images/kakkoi/insights.webp", alt: "Insights calendar with upcoming bills and subscriptions" },
+  { src: "/images/kakkoi/goals.webp", alt: "Savings goals and progress toward each target" },
+];
+
 export const projects = [
   {
     slug: "kakkoi",

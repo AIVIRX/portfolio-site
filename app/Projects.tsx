@@ -3,9 +3,10 @@
 import { useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import type { Project } from "./project-data";
+import { kakkoiScreens, type Project } from "./project-data";
 
 const screenshots: Record<string, { src: string; alt: string }[]> = {
+  kakkoi: kakkoiScreens,
   dockui: [
     { src: "/images/dockui/layers.png", alt: "DockUI visual editor with its component layers panel" },
     { src: "/images/dockui/code-generation.png", alt: "SwiftUI source code generated from a DockUI design" },
@@ -65,13 +66,13 @@ export default function Projects({ projects }: { projects: Project[] }) {
               {project.slug === "string-catalog-translate" ? <Image src="/images/string-catalog/editor.png" alt="String Catalog - Translate showing source strings, translations, and language status in its macOS editor" fill sizes="(max-width: 720px) 90vw, (max-width: 1312px) 64vw, 840px" className="desktop-project-screenshot" /> : screenshots[project.slug] ? <div className="dockui-previews">
                 {screenshots[project.slug].map((screenshot) => <div className="phone-frame" key={screenshot.src}><Image src={screenshot.src} alt={screenshot.alt} width={943} height={2048} sizes="(max-width: 720px) 26vw, 240px" /></div>)}
               </div> : <>
-              {project.slug === "kakkoi" ? <span className="coming-soon">Coming soon</span> : <span className="project-index">0{index + 1}</span>}
+              <span className="project-index">0{index + 1}</span>
               <div className="project-logo">{project.image ? <Image src={project.image} alt={`${project.title} app icon`} width={112} height={112} /> : project.icon}</div>
               <div className="shape one" /><div className="shape two" />
               </>}
             </div>
             <div className="project-info">
-              <div><h3>{project.title}</h3><p>{project.caption}</p></div>
+              <div><h3>{project.title}{project.slug === "kakkoi" && <span className="coming-soon">Coming soon</span>}</h3><p>{project.caption}</p></div>
               {project.listing ? <a className="primary" href={project.listing} aria-label={`View ${project.title} on the App Store`}>View</a> : <Link className="primary" href={`/projects/${project.slug}`} aria-label={`Read the ${project.title} case study`}>View</Link>}
             </div>
           </article>

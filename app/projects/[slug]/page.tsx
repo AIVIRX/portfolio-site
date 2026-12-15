@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { projects } from "../../project-data";
+import { projects, kakkoiScreens } from "../../project-data";
 import DockUICaseStudy from "./DockUICaseStudy";
 import MetadataTranslatorCaseStudy from "./MetadataTranslatorCaseStudy";
 import SoberTrackerCaseStudy from "./SoberTrackerCaseStudy";
@@ -44,10 +44,17 @@ export default async function CaseStudy({ params }: Props) {
         </header>
         <div className="case-body">
           {project.slug === "dockui" ? <DockUICaseStudy /> : project.slug === "sober-tracker" ? <SoberTrackerCaseStudy /> : project.slug === "metadata-translator" ? <MetadataTranslatorCaseStudy /> : <>
-          {project.slug === "kakkoi" && <Link className="primary" href="/kakeibo/privacy-policy/">Privacy policy</Link>}
+          {project.slug === "kakkoi" && (
+            <div className="kakkoi-gallery">
+              {kakkoiScreens.map(({src, alt}) => (
+                <a key={src} href={src}><Image src={src} alt={alt} width={900} height={1948} unoptimized /></a>
+              ))}
+            </div>
+          )}
           <section><p className="case-eyebrow">Overview</p><h2>The product</h2><p>{project.overview}</p></section>
           <section><p className="case-eyebrow">The problem</p><h2>A more focused workflow</h2><p>{project.challenge}</p></section>
           <section><p className="case-eyebrow">My contribution</p><h2>Design &amp; engineering</h2>{project.sections.map((section) => <div className="case-detail" key={section.title}><h3>{section.title}</h3><p>{section.text}</p></div>)}</section>
+          {project.slug === "kakkoi" && <Link className="primary" href="/kakeibo/privacy-policy/">Privacy policy</Link>}
           </>}
         </div>
       </article>
