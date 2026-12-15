@@ -19,7 +19,7 @@ export default function KakeiboPrivacyPolicy() {
         <header className={styles.header}>
           <p className={styles.eyebrow}>Kakkoi: Budget &amp; Expenses</p>
           <h1>Privacy Policy</h1>
-          <p className={styles.date}>Effective December 1, 2026</p>
+          <p className={styles.date}>Effective December 15, 2026</p>
         </header>
         <div className={styles.content} dangerouslySetInnerHTML={{ __html: policyHtml }} />
       </article>
