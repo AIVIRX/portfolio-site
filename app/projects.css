@@ -147,7 +147,12 @@
   .project-track { gap: 12px; }
   .project-track .project { flex-basis: calc(100vw - 32px - clamp(44px, 14vw, 80px)); }
   .project-track .project-art { height: auto; border-radius: 22px; }
-  .project-track .project-info { flex-wrap: wrap; }
+  .project-track .project-info { gap: 10px; }
+  .project-track .project-info > div { min-width: 0; overflow-wrap: anywhere; }
+  .project-track .project-info h3 { font-size: 22px; }
+  .project-track .project-info .primary { padding: 10px 15px; min-height: 44px; }
+  .project-track .kakkoi h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; }
+  .project-track .kakkoi .coming-soon { margin-left: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
