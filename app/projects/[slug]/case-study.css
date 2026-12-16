@@ -72,7 +72,7 @@
   flex: 0 0 calc((100% - 32px) / 3);
   scroll-snap-align: start;
 }
-.kakkoi-gallery img {
+.kakkoi-gallery img, .kakkoi-learn img {
   display: block;
   width: 100%;
   height: auto;
@@ -81,4 +81,18 @@
 }
 @media (max-width: 640px) {
   .kakkoi-gallery a { flex-basis: min(73%, 260px); }
+}
+
+.kakkoi-learn {
+  display: grid;
+  grid-template-columns: 1fr 36%;
+  align-items: center;
+  gap: 32px;
+  background: #f3f3fc;
+  border-radius: 28px;
+  padding: clamp(22px, 5vw, 44px);
+}
+@media (max-width: 600px) {
+  .kakkoi-learn { grid-template-columns: 1fr; gap: 24px; }
+  .kakkoi-learn a { width: min(85%, 245px); justify-self: center; }
 }

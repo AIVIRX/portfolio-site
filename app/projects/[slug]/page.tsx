@@ -54,6 +54,18 @@ export default async function CaseStudy({ params }: Props) {
           <section><p className="case-eyebrow">Overview</p><h2>The product</h2><p>{project.overview}</p></section>
           <section><p className="case-eyebrow">The problem</p><h2>A more focused workflow</h2><p>{project.challenge}</p></section>
           <section><p className="case-eyebrow">My contribution</p><h2>Design &amp; engineering</h2>{project.sections.map((section) => <div className="case-detail" key={section.title}><h3>{section.title}</h3><p>{section.text}</p></div>)}</section>
+          {project.slug === "kakkoi" && (
+            <section className="kakkoi-learn">
+              <div>
+                <p className="case-eyebrow">Learn</p>
+                <h2>Follow the quiz map</h2>
+                <p>Start with money basics and work your way toward credit. Each quiz unlocks the next stop on the map. Finish the unit challenge to open the treasure chest.</p>
+              </div>
+              <a href="/images/kakkoi/learn.webp">
+                <Image src="/images/kakkoi/learn.webp" alt="Kakkoi’s Learn map showing the first quiz, locked lessons and a treasure chest before the Credit unit" width={900} height={1948} unoptimized />
+              </a>
+            </section>
+          )}
           {project.slug === "kakkoi" && <Link className="primary" href="/kakeibo/privacy-policy/">Privacy policy</Link>}
           </>}
         </div>
