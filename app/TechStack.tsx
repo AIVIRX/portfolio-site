@@ -41,19 +41,18 @@ const groups = [
 
 export default function TechStack() {
   return (
-    <section className="tech-stack" id="stack" aria-labelledby="tech-stack-heading">
-      <header className="tech-stack-heading">
-        <p>Tech Stack</p>
-        <h2 id="tech-stack-heading">What I Use</h2>
+    <section className="kit wrap" id="stack" aria-labelledby="kit-heading">
+      <header className="kit-heading">
+        <h2 id="kit-heading">Tech stack</h2>
       </header>
-      <div className="tech-stack-grid">
+      <div className="kit-grid">
         {groups.map((group) => (
-          <div className="tech-group" key={group.title}>
+          <div className="kit-group" key={group.title}>
             <h3>{group.title}</h3>
             <ul>
               {group.items.map((tool) => (
                 <li key={tool.name}>
-                  <span className="tech-icon">
+                  <span className="kit-icon">
                     <Image src={`/icons/${tool.icon.includes(".") ? tool.icon : `${tool.icon}.png`}`} width={40} height={40} alt="" />
                   </span>
                   <div><h4>{tool.name}</h4><p>{tool.description}</p></div>

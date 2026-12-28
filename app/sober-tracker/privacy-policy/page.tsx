@@ -13,7 +13,7 @@ export default function PrivacyPolicy() {
     <main className={styles.page}>
       <nav className={`nav ${styles.navigation}`} aria-label="Main navigation">
         <Link className="brand wordmark" href="/">Maicol<span>Cabreja</span></Link>
-        <Link className={styles.back} href="/">Back to home <span aria-hidden="true">↗</span></Link>
+        <Link className={styles.back} href="/">Back to home</Link>
       </nav>
       <article className={styles.article}>
         <header className={styles.header}>

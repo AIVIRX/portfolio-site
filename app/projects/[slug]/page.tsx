@@ -31,8 +31,8 @@ export default async function CaseStudy({ params }: Props) {
   return (
     <main className="case-study">
       <nav className="case-nav" aria-label="Case study navigation">
-        <Link className="brand wordmark" href="/">Maicol<span>Cabreja</span></Link>
-        <Link href="/#work">← All projects</Link>
+        <Link className="signature" href="/">Maicol Cabreja</Link>
+        <Link href="/#work">All projects</Link>
       </nav>
       <article>
         <header className={`case-header${project.slug === "kakkoi" || project.slug === "dockui" || project.slug === "sober-tracker" || project.slug === "metadata-translator" ? " case-header-centered" : ""}`}>
@@ -66,14 +66,18 @@ export default async function CaseStudy({ params }: Props) {
               </a>
             </section>
           )}
-          {project.slug === "kakkoi" && <Link className="primary" href="/kakeibo/privacy-policy/">Privacy policy</Link>}
+          {project.slug === "kakkoi" && <Link className="case-privacy" href="/kakeibo/privacy-policy/">Privacy policy</Link>}
           </>}
         </div>
       </article>
       <footer className="case-footer">
-        <p className="case-eyebrow">Next project</p>
-        <Link className="case-next" href={nextProject.listing ?? `/projects/${nextProject.slug}`}>{nextProject.title} <span aria-hidden="true">→</span></Link>
-        <Link className="primary" href="/#work">All projects</Link>
+        <div className="case-navigation">
+          <div>
+            <p className="case-eyebrow">Next project</p>
+            <Link className="case-next" href={nextProject.listing ?? `/projects/${nextProject.slug}`}>{nextProject.title}</Link>
+          </div>
+          <Link className="case-all" href="/#work">All projects</Link>
+        </div>
       </footer>
     </main>
   );

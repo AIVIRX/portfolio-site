@@ -1,7 +1,7 @@
 "use client";
 
-import { useRef } from "react";
-import Link from "next/link";
+import { useLayoutEffect, useRef, useState } from "react";
+
 import Image from "next/image";
 import { kakkoiScreens, type Project } from "./project-data";
 
@@ -36,17 +36,24 @@ export default function Projects({ projects }: { projects: Project[] }) {
     const target = direction > 0
       ? offsets.find((offset) => offset > element.scrollLeft + 2)
       : offsets.reverse().find((offset) => offset < element.scrollLeft - 2);
+    const atEnd = element.scrollLeft + element.clientWidth >= element.scrollWidth - 2;
     element.scrollTo({
-      left: target ?? (direction > 0 ? element.scrollWidth : 0),
+      left: direction > 0 && atEnd ? 0 : target ?? element.scrollWidth,
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
     });
   }
 
   return (
-    <section className="work project-carousel" id="work" aria-labelledby="projects-heading">
-      <div className="section-top"><h2 id="projects-heading">Projects</h2></div>
+    <section className="shelf" id="work" aria-labelledby="projects-heading">
+      <div className="shelf-heading wrap">
+        <h2 id="projects-heading">Projects <sup>({String(projects.length).padStart(2, "0")})</sup></h2>
+        <div>
+          <button aria-label="Previous project" onClick={() => advance(-1)}>Prev</button>
+          <button aria-label="Next project" onClick={() => advance(1)}>Next</button>
+        </div>
+      </div>
       <div
-        className="project-track"
+        className="deck"
         id="project-track"
         ref={track}
         tabIndex={0}
@@ -61,23 +68,91 @@ export default function Projects({ projects }: { projects: Project[] }) {
         }}
       >
         {projects.map((project, index) => (
-          <article className={`project ${project.tone}`} key={project.title} aria-label={`${project.title}, ${index + 1} of ${projects.length}`}>
-            <div className={`project-art${screenshots[project.slug] ? " project-art-phones" : project.slug === "string-catalog-translate" ? " project-art-desktop" : ""}`}>
-              {project.slug === "string-catalog-translate" ? <Image src="/images/string-catalog/editor.png" alt="String Catalog - Translate showing source strings, translations, and language status in its macOS editor" fill sizes="(max-width: 720px) 90vw, (max-width: 1312px) 64vw, 840px" className="desktop-project-screenshot" /> : screenshots[project.slug] ? <div className="dockui-previews">
-                {screenshots[project.slug].map((screenshot) => <div className="phone-frame" key={screenshot.src}><Image src={screenshot.src} alt={screenshot.alt} width={943} height={2048} sizes="(max-width: 720px) 26vw, 240px" /></div>)}
-              </div> : <>
-              <span className="project-index">0{index + 1}</span>
-              <div className="project-logo">{project.image ? <Image src={project.image} alt={`${project.title} app icon`} width={112} height={112} /> : project.icon}</div>
-              <div className="shape one" /><div className="shape two" />
-              </>}
-            </div>
-            <div className="project-info">
-              <div><h3>{project.title}{project.slug === "kakkoi" && <span className="coming-soon">Coming soon</span>}</h3><p>{project.caption}</p></div>
-              {project.listing ? <a className="primary" href={project.listing} aria-label={`View ${project.title} on the App Store`}>View</a> : <Link className="primary" href={`/projects/${project.slug}`} aria-label={`Read the ${project.title} case study`}>View</Link>}
-            </div>
-          </article>
+          <ProjectCard key={project.slug} project={project} number={index + 1} total={projects.length} />
         ))}
       </div>
     </section>
+  );
+}
+
+function ProjectCard({ project, number, total }: { project: Project; number: number; total: number }) {
+  const [flipped, setFlipped] = useState(false);
+  const title = project.title.split(":")[0].replace(" - Translate", "");
+  const shots = screenshots[project.slug];
+  const platform = project.slug === "string-catalog-translate" ? "macOS" : "iOS";
+  const serial = [number, total].map(n => String(n).padStart(3, "0")).join(" / ");
+
+  const activeButton = useRef<HTMLButtonElement>(null);
+  const restoreFocus = useRef(false);
+
+  useLayoutEffect(() => {
+    if (restoreFocus.current) {
+      activeButton.current?.focus({ preventScroll: true });
+      restoreFocus.current = false;
+    }
+  }, [flipped]);
+
+  function actions(back: boolean) {
+    return (
+      <div className="card-actions">
+        <a href={project.listing ?? `/projects/${project.slug}/`}
+          aria-label={project.listing ? `View ${project.title} on the App Store` : `Read the ${project.title} case study`}>
+          {project.listing ? "App Store" : "Case study"}
+        </a>
+        <button type="button" ref={flipped === back ? activeButton : null}
+          aria-label={`Flip ${title} card`} aria-pressed={back}
+          onClick={event => {
+            restoreFocus.current = event.currentTarget === document.activeElement;
+            setFlipped(!back);
+          }}>
+          {back ? "Front" : "Flip"}
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <article className="collectible" data-project={project.slug} data-flipped={flipped}
+      onPointerMove={event => {
+        if (event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const rect = event.currentTarget.getBoundingClientRect();
+        event.currentTarget.style.setProperty("--shine", (event.clientX - rect.left) / rect.width * 100 + "%");
+      }}
+      onPointerLeave={event => event.currentTarget.style.removeProperty("--shine")}>
+      <div className="card-turn">
+        <div className="card-face" inert={flipped}>
+          <div className="card-name">
+            <Image src={project.image} alt="" width={42} height={42} />
+            <h3>{title}</h3>
+            <span>{platform}</span>
+          </div>
+          <div className="card-art">
+            {shots ? shots.map(({ src, alt }) => (
+              <Image key={src} src={src} alt={alt} width={943} height={2048} />
+            )) : <Image className="desktop-art" src="/images/string-catalog/editor.png" alt="String Catalog editor" width={960} height={620} />}
+          </div>
+          <div className="card-copy">
+            <div className="card-meta">
+              <span>{project.dates}</span>
+              <span aria-hidden="true">✦ ✦ ✦</span>
+            </div>
+            <p>{project.caption}</p>
+          </div>
+          <div className="card-print"><i aria-hidden="true" />{serial}</div>
+          {actions(false)}
+        </div>
+        <div className="card-face card-back" inert={!flipped}>
+          <div className="card-name"><h3>{title}</h3><span>{platform}</span></div>
+          <div className="card-copy">
+            <h4>Features</h4>
+            <ul>{project.steps.map(step => <li key={step}>{step}</li>)}</ul>
+            <h4>Tech stack</h4>
+            <p>{project.technologies.join(" · ")}</p>
+          </div>
+          <div className="card-print"><i aria-hidden="true" />{serial}</div>
+          {actions(true)}
+        </div>
+      </div>
+    </article>
   );
 }

@@ -22,10 +22,11 @@ import "./tech-stack.css";
 import "./contact.css";
 import "./scroll-reveal.css";
 import "./wordmark.css";
+import "./anton.css";
 
 export const metadata: Metadata = {
-  title: "Maicol Cabreja — Product Designer & Developer",
-  description: "Portfolio of Maicol Cabreja, creating thoughtful digital experiences.",
+  title: "Maicol Cabreja — iOS Developer",
+  description: "Explore Maicol Cabreja’s iOS and macOS projects, Swift and SwiftUI experience, product design work, and résumé.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
