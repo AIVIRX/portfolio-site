@@ -35,7 +35,7 @@
 .role, .pass-top, .reverse, .folio h2 sup, .signoff small { font: bold 13px/1.2 var(--code); letter-spacing: .05em; text-transform: uppercase; }
 .role { display: flex; align-items: center; gap: 12px; }
 .folio h1 { font-size: min(7.6vw, 104px); line-height: 1.04; letter-spacing: -.025em; transform: skew(-7deg); width: max-content; padding-left: .09em; margin: 24px 0 22px; }
-.folio .identity h1 { font-size: min(10vw, 137px); text-transform: none; margin-top: 0; }
+.folio .identity h1 { font-size: min(9.1vw, 124px); margin-top: 0; transform: none; padding-left: 0; }
 .folio h1 span { display: block; color: var(--indigo-light); }
 .links { margin-top: 28px; gap: 12px; font-size: 15px; }
 .circle-link { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; background: #ffffff0d; border: 1px solid #ffffff42; }
@@ -123,7 +123,7 @@
   .say,.visit { padding-inline: 15px; gap: 10px; }
   .intro-grid { grid-template-columns: 1fr; padding-block: 44px 58px; gap: 54px; }
   .folio h1 { font-size: min(15vw, 94px); margin-block: 20px; }
-  .folio .identity h1 { font-size: min(19vw, 118px); }
+  .folio .identity h1 { font-size: min(17.8vw, 112px); }
   .role { font-size: 11px; }
   .links { margin-top: 22px; }
   .folio .pass { width: min(66vw, 300px); }

@@ -25,7 +25,7 @@ import "./wordmark.css";
 import "./anton.css";
 
 export const metadata: Metadata = {
-  title: "Maicol Cabreja — iOS Developer",
+  title: "Maicol Cabreja — Developer & Product Designer",
   description: "Explore Maicol Cabreja’s iOS and macOS projects, Swift and SwiftUI experience, product design work, and résumé.",
 };
 
