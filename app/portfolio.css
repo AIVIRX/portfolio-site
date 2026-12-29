@@ -116,8 +116,8 @@
   .folio .wrap { width: 89%; }
   .folio-nav { height: 71px; }
   .folio-nav { flex-wrap: wrap; height: auto; padding-top: 12px; }
-  .directory { order: 3; width: 100%; justify-content: space-between; font-size: 13px; }
-  .directory a { padding-block: 14px; }
+  .folio-nav:has(.directory) { height: 71px; padding-top: 0; }
+  .directory { display: none; }
   .signature { font-size: 21px; }
   .badge-art { width: 38px; }
   .say,.visit { padding-inline: 15px; gap: 10px; }
